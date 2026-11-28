@@ -1,26 +1,43 @@
 package com.saarim.potspot.ui.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+
+import android.graphics.Color;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.saarim.potspot.R;
 
 public class SplashActivity extends AppCompatActivity {
 
+    private static final long SPLASH_DELAY_MS = 2000;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_splash);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        TextView tvAppName = findViewById(R.id.tvAppName);
+        SpannableString appName = new SpannableString("PotSpot");
+        appName.setSpan(new ForegroundColorSpan(Color.BLACK), 0, 3,
+                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        appName.setSpan(new ForegroundColorSpan(ContextCompat.getColor(this, R.color.spot_color)), 3, 7,
+                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        tvAppName.setText(appName);
+
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        }, SPLASH_DELAY_MS);
     }
 }
